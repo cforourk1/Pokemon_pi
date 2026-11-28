@@ -61,8 +61,24 @@ def pause(ms):
     while pygame.time.get_ticks() < end:
         pygame.event.pump()
         pygame.time.wait(30)
+#show tap to continue and then wait until tap 
+def wait_for_tap():
+    hint_image = move_font.render("Tap to continue", True, "gray")
+    window.blit(hint_image, hint_image.get_rect(centerx=480, bottom=750))
+    pygame.display.flip()
 
-
+# clear  old taps so screen doesn't skip ahead
+    pygame.event.clear()
+    while True:
+        for event in pygame.event.get():
+    #closing window stil quits
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                raise SystemExit
+    # a tap: stop waiting 
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                return
+        pygame.time.wait(30)
 # draw a smaller pokemon card on one half of the screen
 # centerx is the middle of that half: 240 for the left, 720 for the right
 def draw_small_card(fighter, player, centerx):
@@ -292,7 +308,7 @@ while running:
                     # player 1 is done: show their pokemon for 5 seconds
                     player1 = fighter
                     pygame.display.flip()
-                    pause(5000)
+                    wait_for_tap()
                     # back to the title screen, ask player 2 to roll
                     window.fill("black")
                     window.blit(title_image, title_rect)
@@ -304,7 +320,7 @@ while running:
                     # player 2 is done: show their pokemon for 5 seconds
                     player2 = fighter
                     pygame.display.flip()
-                    pause(5000)
+                    wait_for_tap()
 
                     # both cards side by side for 5 seconds
                     window.fill("black")
@@ -313,7 +329,7 @@ while running:
                     vs_image = name_font.render("VS", True, "white")
                     window.blit(vs_image, vs_image.get_rect(centerx=480, centery=200))
                     pygame.display.flip()
-                    pause(5000)
+                    wait_for_tap()
 
                     # battle placeholder - the real battle goes here later
                     window.fill("black")
